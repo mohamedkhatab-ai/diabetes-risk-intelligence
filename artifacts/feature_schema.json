@@ -1,0 +1,244 @@
+{
+  "num_cols": [
+    "Age",
+    "Height_cm",
+    "Weight_kg",
+    "BMI",
+    "Waist_Circumference_cm",
+    "Blood_Glucose",
+    "HbA1c",
+    "Fasting_Blood_Sugar",
+    "Insulin_Level",
+    "Blood_Pressure_Systolic",
+    "Blood_Pressure_Diastolic",
+    "Total_Cholesterol",
+    "HDL",
+    "LDL",
+    "Triglycerides",
+    "Heart_Rate",
+    "Exercise_Hours_Per_Week",
+    "Daily_Walking_Minutes",
+    "Sleep_Hours",
+    "Daily_Water_Intake_L"
+  ],
+  "cat_cols": [
+    "Gender",
+    "Country",
+    "Physical_Activity_Level",
+    "Diet_Quality",
+    "Sugar_Intake_Level",
+    "Stress_Level",
+    "Smoking_Status",
+    "Alcohol_Consumption",
+    "Family_History_Diabetes",
+    "Hypertension",
+    "Heart_Disease",
+    "Fatty_Liver",
+    "PCOS",
+    "Medication_Adherence",
+    "Work_Type",
+    "Residence_Type"
+  ],
+  "options": {
+    "Gender": [
+      "Female",
+      "Male",
+      "Other"
+    ],
+    "Country": [
+      "Argentina",
+      "Australia",
+      "Bangladesh",
+      "Brazil",
+      "Canada",
+      "China",
+      "Egypt",
+      "France",
+      "Germany",
+      "India",
+      "Indonesia",
+      "Italy",
+      "Japan",
+      "Malaysia",
+      "Mexico",
+      "Nigeria",
+      "Pakistan",
+      "Russia",
+      "Saudi Arabia",
+      "South Africa",
+      "South Korea",
+      "Spain",
+      "Turkey",
+      "United Kingdom",
+      "United States"
+    ],
+    "Physical_Activity_Level": [
+      "High",
+      "Low",
+      "Moderate"
+    ],
+    "Diet_Quality": [
+      "Average",
+      "Healthy",
+      "Poor"
+    ],
+    "Sugar_Intake_Level": [
+      "High",
+      "Low",
+      "Moderate"
+    ],
+    "Stress_Level": [
+      "High",
+      "Low",
+      "Moderate"
+    ],
+    "Smoking_Status": [
+      "Current",
+      "Former",
+      "Never"
+    ],
+    "Alcohol_Consumption": [
+      "Frequently",
+      "Never",
+      "Occasionally"
+    ],
+    "Family_History_Diabetes": [
+      "No",
+      "Yes"
+    ],
+    "Hypertension": [
+      "No",
+      "Yes"
+    ],
+    "Heart_Disease": [
+      "No",
+      "Yes"
+    ],
+    "Fatty_Liver": [
+      "No",
+      "Yes"
+    ],
+    "PCOS": [
+      "No",
+      "Yes"
+    ],
+    "Medication_Adherence": [
+      "Average",
+      "Good",
+      "Poor"
+    ],
+    "Work_Type": [
+      "Business",
+      "Government",
+      "Private",
+      "Retired",
+      "Student"
+    ],
+    "Residence_Type": [
+      "Rural",
+      "Urban"
+    ]
+  },
+  "ranges": {
+    "Age": {
+      "min": 18.0,
+      "max": 90.0,
+      "median": 54.0
+    },
+    "Height_cm": {
+      "min": 145.0,
+      "max": 195.0,
+      "median": 170.0
+    },
+    "Weight_kg": {
+      "min": 45.0,
+      "max": 130.0,
+      "median": 87.3
+    },
+    "BMI": {
+      "min": 11.9,
+      "max": 61.7,
+      "median": 30.0
+    },
+    "Waist_Circumference_cm": {
+      "min": 60.0,
+      "max": 140.0,
+      "median": 99.8
+    },
+    "Blood_Glucose": {
+      "min": 70.0,
+      "max": 250.0,
+      "median": 159.9
+    },
+    "HbA1c": {
+      "min": 4.5,
+      "max": 12.5,
+      "median": 8.5
+    },
+    "Fasting_Blood_Sugar": {
+      "min": 65.0,
+      "max": 220.0,
+      "median": 142.6
+    },
+    "Insulin_Level": {
+      "min": 2.0,
+      "max": 45.0,
+      "median": 23.4
+    },
+    "Blood_Pressure_Systolic": {
+      "min": 90.0,
+      "max": 190.0,
+      "median": 140.0
+    },
+    "Blood_Pressure_Diastolic": {
+      "min": 60.0,
+      "max": 120.0,
+      "median": 90.0
+    },
+    "Total_Cholesterol": {
+      "min": 120.0,
+      "max": 320.0,
+      "median": 220.4
+    },
+    "HDL": {
+      "min": 25.0,
+      "max": 90.0,
+      "median": 57.3
+    },
+    "LDL": {
+      "min": 50.0,
+      "max": 220.0,
+      "median": 135.1
+    },
+    "Triglycerides": {
+      "min": 60.0,
+      "max": 400.0,
+      "median": 229.5
+    },
+    "Heart_Rate": {
+      "min": 50.0,
+      "max": 120.0,
+      "median": 85.0
+    },
+    "Exercise_Hours_Per_Week": {
+      "min": 0.0,
+      "max": 10.0,
+      "median": 5.0
+    },
+    "Daily_Walking_Minutes": {
+      "min": 0.0,
+      "max": 180.0,
+      "median": 89.8
+    },
+    "Sleep_Hours": {
+      "min": 3.0,
+      "max": 10.0,
+      "median": 6.5
+    },
+    "Daily_Water_Intake_L": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 3.0
+    }
+  }
+}
