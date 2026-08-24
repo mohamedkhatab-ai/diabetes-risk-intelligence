@@ -179,6 +179,23 @@ RECOMMENDATIONS = {
     ],
 }
 
+PRESETS = {
+    "Healthy Profile": {
+        "Age": 30, "Blood_Glucose": 85, "HbA1c": 5.2, "BMI": 22.0,
+        "Exercise_Hours_Per_Week": 6.0, "Physical_Activity_Level": "High",
+        "Diet_Quality": "Healthy", "Family_History_Diabetes": "No",
+    },
+    "Pre-Diabetes / Moderate Risk": {
+        "Age": 45, "Blood_Glucose": 115, "HbA1c": 6.1, "BMI": 27.5,
+        "Exercise_Hours_Per_Week": 2.0, "Physical_Activity_Level": "Moderate",
+        "Diet_Quality": "Average", "Family_History_Diabetes": "Yes",
+    },
+    "High Risk / Diabetic Profile": {
+        "Age": 58, "Blood_Glucose": 165, "HbA1c": 8.1, "BMI": 33.0,
+        "Exercise_Hours_Per_Week": 0.5, "Physical_Activity_Level": "Low",
+        "Diet_Quality": "Poor", "Family_History_Diabetes": "Yes",
+    },
+}
 
 # ----------------------------------------------------------------------
 # Sidebar — model settings
@@ -205,22 +222,10 @@ with st.sidebar:
 
     st.markdown('<div class="side-title">Quick Fill</div>', unsafe_allow_html=True)
     preset = st.selectbox(
-        "Load a sample profile", ["— none —", "Healthy Profile", "At-Risk Profile"],
+        "Load a sample profile", 
+        ["— none —"] + list(PRESETS.keys()),
         label_visibility="collapsed",
     )
-
-PRESETS = {
-    "Healthy Profile": {
-        "Age": 30, "Blood_Glucose": 85, "HbA1c": 5.2, "BMI": 22.0,
-        "Exercise_Hours_Per_Week": 6.0, "Physical_Activity_Level": "High",
-        "Diet_Quality": "Healthy", "Family_History_Diabetes": "No",
-    },
-    "At-Risk Profile": {
-        "Age": 58, "Blood_Glucose": 165, "HbA1c": 8.1, "BMI": 33.0,
-        "Exercise_Hours_Per_Week": 0.5, "Physical_Activity_Level": "Low",
-        "Diet_Quality": "Poor", "Family_History_Diabetes": "Yes",
-    },
-}
 
 # ----------------------------------------------------------------------
 # Hero header
@@ -237,11 +242,44 @@ st.markdown(
 )
 
 # ----------------------------------------------------------------------
+# Quick Test via Data Upload / Presets
+# ----------------------------------------------------------------------
+st.markdown('<div class="card"><h3>🧪 Fast Test Data Setup</h3>', unsafe_allow_html=True)
+
+uploaded_file = st.file_uploader("Upload a CSV dataset to test patient rows directly", type=["csv"])
+
+preset_vals = PRESETS.get(preset, {}).copy()
+
+if uploaded_file is not None:
+    try:
+        df_uploaded = pd.read_csv(uploaded_file)
+        st.success(f"Loaded {len(df_uploaded)} records successfully.")
+        
+        row_idx = st.number_input(
+            "Select Row Index to autofill input fields:", 
+            min_value=0, 
+            max_value=len(df_uploaded) - 1, 
+            value=0, 
+            step=1
+        )
+        
+        # Pull values from selected row to populate preset_vals
+        selected_row = df_uploaded.iloc[row_idx].to_dict()
+        for k, v in selected_row.items():
+            if k in NUM_COLS + CAT_COLS:
+                preset_vals[k] = v
+                
+        st.caption(f"Currently testing values from Row #{row_idx}")
+    except Exception as e:
+        st.error(f"Error loading CSV file: {e}")
+
+st.markdown('</div>', unsafe_allow_html=True)
+
+# ----------------------------------------------------------------------
 # Input form
 # ----------------------------------------------------------------------
 tabs = st.tabs(list(FORM_GROUPS.keys()))
 inputs = {}
-preset_vals = PRESETS.get(preset, {})
 
 for tab, (group_name, fields) in zip(tabs, FORM_GROUPS.items()):
     with tab:
